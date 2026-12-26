@@ -5,8 +5,8 @@
 # tenant, (3) POST /engine/simulate with the shared loan_eligibility decision.
 set -euo pipefail
 
-RULEFLOW_API="${RULEFLOW_API:-https://api.ruleflow.com.br/api}"
-RULEFLOW_AUTH="${RULEFLOW_AUTH:-https://auth.ruleflow.com.br}"
+RULEFLOW_API="${RULEFLOW_API:-https://api.example.invalid/api}"
+RULEFLOW_AUTH="${RULEFLOW_AUTH:-https://auth.example.invalid}"
 RULEFLOW_REALM="${RULEFLOW_REALM:-ruleflow}"
 RULEFLOW_CLIENT="${RULEFLOW_CLIENT:-ruleflow-cli}"
 RULEFLOW_PROJECT="${RULEFLOW_PROJECT:-lending}"

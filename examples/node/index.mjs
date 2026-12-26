@@ -11,8 +11,8 @@ import { dirname, join } from "node:path";
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DECISION_FILE = join(__dirname, "..", "shared", "loan_eligibility.json");
 
-const RULEFLOW_API = process.env.RULEFLOW_API || "https://api.ruleflow.com.br/api";
-const RULEFLOW_AUTH = process.env.RULEFLOW_AUTH || "https://auth.ruleflow.com.br";
+const RULEFLOW_API = process.env.RULEFLOW_API || "https://api.example.invalid/api";
+const RULEFLOW_AUTH = process.env.RULEFLOW_AUTH || "https://auth.example.invalid";
 const RULEFLOW_REALM = process.env.RULEFLOW_REALM || "ruleflow";
 const RULEFLOW_CLIENT = process.env.RULEFLOW_CLIENT || "ruleflow-cli";
 const RULEFLOW_PROJECT = process.env.RULEFLOW_PROJECT || "lending";

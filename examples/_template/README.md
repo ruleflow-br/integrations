@@ -21,8 +21,8 @@ examples/<language>/
 
 | Variable | Default | Notes |
 | --- | --- | --- |
-| `RULEFLOW_API` | `https://api.ruleflow.com.br/api` | |
-| `RULEFLOW_AUTH` | `https://auth.ruleflow.com.br` | |
+| `RULEFLOW_API` | `https://api.example.invalid/api` | |
+| `RULEFLOW_AUTH` | `https://auth.example.invalid` | |
 | `RULEFLOW_REALM` | `ruleflow` | |
 | `RULEFLOW_CLIENT` | `ruleflow-cli` | public client, no secret |
 | `RULEFLOW_USER` | — | **required** |

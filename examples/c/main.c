@@ -198,8 +198,8 @@ static struct buffer http_request(CURL *curl, const char *url, const char *metho
 }
 
 int main(void) {
-    const char *ruleflow_api = env_or("RULEFLOW_API", "https://api.ruleflow.com.br/api");
-    const char *ruleflow_auth = env_or("RULEFLOW_AUTH", "https://auth.ruleflow.com.br");
+    const char *ruleflow_api = env_or("RULEFLOW_API", "https://api.example.invalid/api");
+    const char *ruleflow_auth = env_or("RULEFLOW_AUTH", "https://auth.example.invalid");
     const char *ruleflow_realm = env_or("RULEFLOW_REALM", "ruleflow");
     const char *ruleflow_client = env_or("RULEFLOW_CLIENT", "ruleflow-cli");
     const char *ruleflow_project = env_or("RULEFLOW_PROJECT", "lending");

@@ -1,85 +1,45 @@
 # RuleFlow Integrations
 
-Multi-language, copy-pasteable examples for calling the RuleFlow HTTP API.
+Multi-language HTTP integration examples and synthetic decision fixtures for the RuleFlow technical portfolio, licensed under Apache-2.0.
 
-Part of the [RuleFlow](https://github.com/ruleflow-br) platform.
+> **Hosted-service retirement:** the original RuleFlow SaaS is no longer active. Do not send credentials to its former endpoints. The legacy authenticated control-plane examples are retained as historical API-contract references only. Their default URLs are deliberately non-resolving placeholders; run them only against an explicitly configured compatible development service you control.
 
-## The API in 60 seconds
+## Run the open-source engine locally
 
-Base URL: `https://api.ruleflow.com.br/api`
+Use the [RuleFlow Engine v0.12.0 release](https://github.com/ruleflow-br/ruleflow-engine-oss/releases/tag/v0.12.0). No account, token, or AWS resources are needed.
 
-RuleFlow has no static API key. You authenticate as a Keycloak identity and
-present a bearer token, obtained via the Resource Owner Password grant
-against the public client `ruleflow-cli`:
-
-```bash
-TOKEN=$(curl -s -X POST \
-  https://auth.ruleflow.com.br/realms/ruleflow/protocol/openid-connect/token \
-  -d grant_type=password \
-  -d client_id=ruleflow-cli \
-  -d username="$RULEFLOW_USER" \
-  -d password="$RULEFLOW_PASSWORD" | jq -r .access_token)
+```sh
+git clone --branch v0.12.0 https://github.com/ruleflow-br/ruleflow-engine-oss.git
+cd ruleflow-engine-oss
+RULEFLOW_ENGINE_ADDR=127.0.0.1:8090 cargo run --locked -p ruleflow-server
 ```
 
-Run a decision — no pre-existing project or stored artifact required —
-using the credit-eligibility fixture in this repo:
+From this integrations repository in another terminal, run the synthetic decision with `curl` and `jq`:
 
-```bash
-curl -s -X POST https://api.ruleflow.com.br/api/engine/simulate \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Content-Type: application/json" \
-  -d "{\"decision\": $(jq -c . examples/shared/loan_eligibility.json | jq -c '.decisions[0]'), \
-       \"inputs\": {\"credit_score\":780,\"income\":80000,\"age\":40}}"
-# => {"outputs":{"risk_tier":"LOW","approved":true,"credit_limit":24000},"trace":[...]}
+```sh
+jq -c '{decision: .decisions[0], inputs: {credit_score: 780, income: 80000, age: 40}}' examples/shared/loan_eligibility.json |
+  curl --fail-with-body -sS http://127.0.0.1:8090/v1/simulate \
+    -H 'Content-Type: application/json' --data-binary @- | jq .
 ```
 
-## Get credentials
+Expected outputs: `{"risk_tier":"LOW","approved":true,"credit_limit":24000}`, plus the trace. This is a synthetic model for software demonstration, not financial decision guidance.
 
-1. Create a workspace at [app.ruleflow.com.br](https://app.ruleflow.com.br) —
-   30-day trial, no card required.
-2. Export your login as environment variables:
+## Historical control-plane examples
 
-   ```bash
-   export RULEFLOW_USER=you@example.com
-   export RULEFLOW_PASSWORD=your-password
-   ```
+| Language | Directory |
+| --- | --- |
+| curl + jq | [examples/curl](examples/curl) |
+| Python | [examples/python](examples/python) |
+| Node.js | [examples/node](examples/node) |
+| Go | [examples/go](examples/go) |
+| Rust | [examples/rust](examples/rust) |
+| Ruby | [examples/ruby](examples/ruby) |
+| PHP | [examples/php](examples/php) |
+| C | [examples/c](examples/c) |
 
-Never commit these values. Each example reads them from the environment.
+The original examples authenticate with a compatible identity service, call the control-plane `/api/whoami` and simulate via `/api/engine/simulate`. These are not the standalone engine endpoints. Set your own `RULEFLOW_API` and `RULEFLOW_AUTH` before using a separately provisioned test service; do not use production credentials. There is no hosted trial.
 
-## Examples
-
-| Language | Directory | Run |
-| --- | --- | --- |
-| curl + jq | [`examples/curl`](examples/curl) | `./run.sh` |
-| Python (stdlib only) | [`examples/python`](examples/python) | `python3 main.py` |
-| Node.js (native `fetch`) | [`examples/node`](examples/node) | `node index.mjs` |
-| Go (stdlib only) | [`examples/go`](examples/go) | `go run main.go` |
-| Rust (`ureq` + `serde_json`) | [`examples/rust`](examples/rust) | `cargo run` |
-| Ruby (stdlib only) | [`examples/ruby`](examples/ruby) | `ruby main.rb` |
-| PHP (built-in cURL extension) | [`examples/php`](examples/php) | `php main.php` |
-| C (libcurl) | [`examples/c`](examples/c) | `make && ./rf-example` |
-| Your language here | [`examples/_template`](examples/_template) | see [CONTRIBUTING.md](CONTRIBUTING.md) |
-
-Each example does the same three things: get a token, call `GET /api/whoami`
-to confirm the tenant, then run the `loan_eligibility` decision via
-`POST /api/engine/simulate`. A commented block at the end shows the
-next-step calls (stored decisions, workflow executions).
-
-Ready-to-run **decision models** live in [`examples/shared`](examples/shared) —
-credit eligibility plus two health-plan pricing examples (group-contract and
-ANS age-band readjustment). Point any example at a different model to try them.
-
-## Docs
-
-- Full reference: [docs.ruleflow.com.br](https://docs.ruleflow.com.br)
-- Guide for AI assistants / LLMs: [llms.txt](https://ruleflow.com.br/llms.txt) /
-  [llms-full.txt](https://ruleflow.com.br/llms-full.txt)
-- This repo's own guide: [docs/integration.md](docs/integration.md)
-
-## Contributing
-
-Adding a new language takes one file (usually). See
-[CONTRIBUTING.md](CONTRIBUTING.md).
+Fixtures are in [examples/shared](examples/shared). See [the historical integration guide](docs/integration.md) and [the public engine README](https://github.com/ruleflow-br/ruleflow-engine-oss).
 
 ## License
 

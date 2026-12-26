@@ -13,8 +13,8 @@ require "json"
 
 DECISION_FILE = File.join(__dir__, "..", "shared", "loan_eligibility.json")
 
-RULEFLOW_API = ENV.fetch("RULEFLOW_API", "https://api.ruleflow.com.br/api")
-RULEFLOW_AUTH = ENV.fetch("RULEFLOW_AUTH", "https://auth.ruleflow.com.br")
+RULEFLOW_API = ENV.fetch("RULEFLOW_API", "https://api.example.invalid/api")
+RULEFLOW_AUTH = ENV.fetch("RULEFLOW_AUTH", "https://auth.example.invalid")
 RULEFLOW_REALM = ENV.fetch("RULEFLOW_REALM", "ruleflow")
 RULEFLOW_CLIENT = ENV.fetch("RULEFLOW_CLIENT", "ruleflow-cli")
 RULEFLOW_PROJECT = ENV.fetch("RULEFLOW_PROJECT", "lending")

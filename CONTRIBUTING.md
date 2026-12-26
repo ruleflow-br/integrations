@@ -30,7 +30,7 @@ see it worked:
 
 1. **Get a token.** POST form-encoded
    `grant_type=password&client_id=ruleflow-cli&username=<RULEFLOW_USER>&password=<RULEFLOW_PASSWORD>`
-   to `https://auth.ruleflow.com.br/realms/ruleflow/protocol/openid-connect/token`
+   to `https://auth.example.invalid/realms/ruleflow/protocol/openid-connect/token`
    and read `access_token` from the JSON response.
 2. **Call `GET /api/whoami`** with `Authorization: Bearer <token>` and print
    the `tenant` and `roles` fields — this proves auth works end to end.

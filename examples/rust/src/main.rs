@@ -70,8 +70,8 @@ fn api_call(api: &str, method: &str, path: &str, token: &str, body: Option<&Valu
 }
 
 fn main() {
-    let ruleflow_api = env_or("RULEFLOW_API", "https://api.ruleflow.com.br/api");
-    let ruleflow_auth = env_or("RULEFLOW_AUTH", "https://auth.ruleflow.com.br");
+    let ruleflow_api = env_or("RULEFLOW_API", "https://api.example.invalid/api");
+    let ruleflow_auth = env_or("RULEFLOW_AUTH", "https://auth.example.invalid");
     let ruleflow_realm = env_or("RULEFLOW_REALM", "ruleflow");
     let ruleflow_client = env_or("RULEFLOW_CLIENT", "ruleflow-cli");
     let ruleflow_project = env_or("RULEFLOW_PROJECT", "lending");
