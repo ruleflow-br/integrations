@@ -1,81 +1,23 @@
-# Contributing
+# Contributing to RuleFlow Integrations
 
-Thanks for improving RuleFlow's integration examples. This repo is
-intentionally small: each language gets one directory with one example that
-does the same three things against the real API.
+Thank you for improving the examples. This repository distinguishes the public local engine interface from the former hosted control-plane contract.
 
-## Adding a new language
+## Local engine examples
 
-1. Copy `examples/_template/README.md` into a new directory,
-   `examples/<language>/`, and follow its checklist.
-2. Implement the 3-step contract (below) using only what ships with the
-   language's standard toolchain where practical — no dependency should be
-   required just to run the example. If an HTTP/JSON library is genuinely
-   part of the standard distribution (e.g. Go's `net/http`, Node's `fetch`),
-   use it. Otherwise pick the single most common, permissively-licensed
-   library and say why in your PR.
-3. Read the shared fixture from `../shared/loan_eligibility.json` — don't
-   duplicate or hand-copy the decision JSON into your example.
-4. Add a short `README.md` in your directory: prerequisites, how to set
-   `RULEFLOW_USER` / `RULEFLOW_PASSWORD`, and the exact run command.
-5. Add your directory to the table in the root `README.md`.
-6. If your language has a lint/format/typecheck/compile-check step that
-   needs no network access and no credentials, add it to
-   `.github/workflows/ci.yml` next to the existing ones.
+- Prefer a small, dependency-light example using the existing [shared synthetic fixture](examples/shared/loan_eligibility.json).
+- Follow the [local HTTP contract](docs/local-engine.md). Use a loopback address and no token.
+- Add an executable smoke check covering expected outputs if you add a runnable client.
+- Do not duplicate fixture data or introduce real customer information.
 
-## The 3-step contract
+## Historical API references
 
-Every example implements exactly this, in this order, and prints enough to
-see it worked:
+The older language implementations are reference material for the retired control plane. If repairing them, follow [the template](examples/_template/README.md) and keep the original three-step contract explicit. Default URLs must remain non-resolving placeholders. Never execute these examples against a former hosted endpoint or use real credentials; do not recommend the historical Resource Owner Password grant for new designs.
 
-1. **Get a token.** POST form-encoded
-   `grant_type=password&client_id=ruleflow-cli&username=<RULEFLOW_USER>&password=<RULEFLOW_PASSWORD>`
-   to `https://auth.example.invalid/realms/ruleflow/protocol/openid-connect/token`
-   and read `access_token` from the JSON response.
-2. **Call `GET /api/whoami`** with `Authorization: Bearer <token>` and print
-   the `tenant` and `roles` fields — this proves auth works end to end.
-3. **Call `POST /api/engine/simulate`** with body
-   `{"decision": <the loan_eligibility decision from the shared fixture>, "inputs": {"credit_score": 780, "income": 80000, "age": 40}}`
-   and print the `outputs` (expect
-   `{"risk_tier":"LOW","approved":true,"credit_limit":24000}`).
+## Before opening a pull request
 
-After that, add a **commented-out** block showing the next-step,
-request-only calls (do not execute them, and do not assert response field
-names, since they touch project-scoped state a trial account may not have):
+- Explain what you changed and which interface it targets.
+- Run language-appropriate check commands from [.github/workflows/ci.yml](.github/workflows/ci.yml).
+- For local API changes, reproduce the loopback smoke test in [README.md](README.md).
+- Keep fixtures synthetic and never commit credentials, tokens, private service URLs or environment files.
 
-- `POST /api/projects/{project}/decisions/{decisionId}/simulate` — run a
-  *stored* decision (body = the raw inputs object).
-- `POST /api/projects/{project}/executions` with
-  `{"workflow": "...", "env": "...", "input": {...}}` — start a workflow
-  execution (returns `202` with an id), polled via
-  `GET /api/projects/{project}/executions/{id}`.
-
-Use the same env vars as the other examples: `RULEFLOW_API`,
-`RULEFLOW_AUTH`, `RULEFLOW_REALM`, `RULEFLOW_CLIENT`, `RULEFLOW_USER`,
-`RULEFLOW_PASSWORD`, `RULEFLOW_PROJECT` (see any existing example for
-defaults).
-
-## Running your example locally
-
-Set credentials from a trial workspace (see the root README's "Get
-credentials"), then run the command your directory's README documents.
-Examples call the live API — they need real credentials and are not run in
-CI.
-
-## Local lint
-
-Run whatever your language's `ci.yml` step runs, e.g.:
-
-```bash
-python3 -m py_compile examples/python/main.py
-node --check examples/node/index.mjs
-cd examples/go && gofmt -l . && go vet ./...
-bash -n examples/curl/run.sh
-```
-
-## Opening a PR
-
-- Keep the diff scoped to your language directory plus the README/CI/
-  Dependabot entries it needs.
-- Don't commit credentials, tokens, or `.env` files.
-- Describe in the PR what you ran locally and what it printed.
+Report vulnerabilities privately using the [engine security policy](https://github.com/ruleflow-br/ruleflow-engine-oss/blob/main/SECURITY.md). Contributions are subject to the [Apache-2.0 license](LICENSE), unless otherwise explicitly stated under its contribution terms.

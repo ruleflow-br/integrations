@@ -1,4 +1,4 @@
-# Integration guide
+# Historical control-plane API reference
 
 This document describes the historical hosted control-plane API contract. The hosted service was discontinued. Do not submit credentials to former endpoints. For a runnable, unauthenticated local example, see the [public RuleFlow Engine](https://github.com/ruleflow-br/ruleflow-engine-oss) and the repository README. The placeholders below intentionally do not resolve.
 
@@ -16,7 +16,9 @@ directly over HTTP:
 - API base: `https://api.example.invalid/api`
 - Auth base: `https://auth.example.invalid`, realm `ruleflow`
 
-## Authentication (ROPC)
+## Historical authentication (ROPC)
+
+This password grant documents the original API contract only. Do not use it for new authentication designs, and never reuse production credentials in these examples.
 
 The historical control plane issued tokens via Keycloak's Resource Owner Password Credentials
 grant, against the **public** client `ruleflow-cli` (no client secret):
@@ -64,7 +66,7 @@ This describes the historical ad-hoc contract; a compatible control-plane deploy
 
 All examples use the same fixture,
 [`examples/shared/loan_eligibility.json`](../examples/shared/loan_eligibility.json)
-— the real `loan_eligibility` decision. It takes:
+— the synthetic `loan_eligibility` decision. It takes:
 
 - `credit_score` (integer)
 - `income` (number)
@@ -103,13 +105,13 @@ Uniform error shape: `{"error": "<message>"}`.
 | Status | Meaning |
 | --- | --- |
 | `400` | Invalid request. |
-| `402` | Trial expired — choose a plan. |
+| `402` | Historical commercial entitlement / trial expiration. |
 | `403` | No tenant in token, or tenant suspended. |
 | `404` | Unknown resource, or cross-tenant access. |
 | `409` | Idempotency key reused with a different body. |
 | `429` | Monthly execution quota exceeded. |
 | `503` | A subsystem is not configured (engine/search) or self-signup disabled. |
 
-## Getting started from scratch
+## Current public interface
 
-The hosted service is retired. Run the standalone engine using the repository README; its local `/v1/simulate` endpoint does not require authentication.
+The hosted service is retired. See the [local engine HTTP guide](local-engine.md) for the current standalone API and the reproducible smoke example. Its loopback `/v1/simulate` endpoint does not require authentication.

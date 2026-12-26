@@ -1,44 +1,16 @@
-# Example decision models
+# Shared synthetic decision models
 
-Ready-to-run RuleFlow decision models — full, valid models with typed
-inputs/outputs, nodes, and embedded tests. Each was validated against the live
-engine. Handy to run via `POST /api/engine/simulate` or to import into the Studio.
+These JSON fixtures illustrate typed inputs and outputs, decision tables, embedded cases, result merging, and workflow compilation. They are examples of model structure, not actual underwriting, health-insurance pricing, regulatory or compliance policies. Do not use them for real decisions about people. The historical filenames and model field identifiers are preserved to avoid breaking consumers.
 
-| File | Decision | Inputs → Outputs |
-| --- | --- | --- |
-| `loan_eligibility.json` | Credit eligibility | `credit_score`, `income`, `age` → `risk_tier`, `approved`, `credit_limit` |
-| `reajuste_coletivo.json` | Health — group-contract readjustment | `sinistralidade`, `vidas`, `vcmh`, `meses_desde_ultimo_reajuste` → `faixa_risco`, `reajuste_pct`, `aprovacao_manual` |
-| `reajuste_faixa_etaria.json` | Health — age-band readjustment (ANS RN 63/2003) | `idade`, `coeficiente_anterior` → `faixa`, `coeficiente`, `mudou_faixa`, `reajuste_faixa_pct` |
+| File | Demonstration |
+| --- | --- |
+| [loan_eligibility.json](loan_eligibility.json) | Synthetic credit eligibility, risk classification and outputs. |
+| [reajuste_coletivo.json](reajuste_coletivo.json) | Illustrative group-contract adjustment and manual approval routing. |
+| [reajuste_faixa_etaria.json](reajuste_faixa_etaria.json) | Illustrative age-band classification and adjustment calculation. |
+| [reajuste_beneficiario.json](reajuste_beneficiario.json) | Project chaining the two adjustment decisions and review workflow. |
 
-The language examples (`../python`, `../node`, `../go`, …) run
-`loan_eligibility.json`. Point one at another model by changing which file it
-loads — the API call and shapes are identical.
+The public engine smoke test uses `loan_eligibility.json`; the remaining fixtures are retained as historical model references. This does not establish their correctness as business rules or current legal/regulatory compliance.
 
-## Notes on the health models
-- **`reajuste_coletivo`** — tiers a group contract by loss ratio (`sinistralidade`),
-  computes the readjustment as `vcmh + excess over 70% loss ratio`, and flags
-  `aprovacao_manual` when it needs Negociação (below the 12-month carência,
-  loss ratio > 100%, or readjustment above 25%).
-- **`reajuste_faixa_etaria`** — the 10 ANS age bands (RN 63/2003) with example
-  coefficients that comply with the rule (last band ≤ 6× the first; the
-  1st→7th variation ≤ the 7th→10th). Coefficients are illustrative — each
-  operator sets its own within the ANS limits.
+Use the [local engine HTTP guide](../../docs/local-engine.md) to run the verified synthetic credit example. See [RuleFlow Examples](https://github.com/ruleflow-br/ruleflow-examples-oss) for two additional projects with locally verified validation, embedded decision tests and ASL compilation.
 
-## Workflow example
-
-`reajuste_beneficiario.json` is a full **project** (both health decisions +
-a workflow) that chains them end to end:
-
-```
-faixa (decision: reajuste_faixa_etaria)
-  → contrato (decision: reajuste_coletivo)
-    → gate (aprovacao_manual == true ?)
-        → aprovacao (human_task: Negociação)  → aplicar
-        → aplicar (service_task: aplicar-reajuste)  → fim
-```
-
-It computes the beneficiary's age-band change and the contract-level
-readjustment, then routes to a human approval step (Negociação) when the
-contract falls into the manual-approval band — otherwise applies directly. The
-workflow compiles to AWS Step Functions; validated live (`/engine/validate` +
-`/engine/compile-workflow`).
+The historical language examples read the shared credit model and submit it to the former authenticated control-plane interface. That interface is not active; see [historical API contract](../../docs/integration.md).

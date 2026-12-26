@@ -1,4 +1,6 @@
-# Rust example
+# Rust example — historical API
+
+> **Historical API example:** the hosted RuleFlow service has been discontinued. This program targets the former authenticated control-plane API, not the public engine's local HTTP interface. Its default URLs are deliberately non-resolving. For a runnable, credential-free demo, use the [local engine guide](../../docs/local-engine.md). Only run the historical example against an explicitly configured compatible test service that you control, using disposable test credentials.
 
 Runs the RuleFlow credit decision (`loan_eligibility`) using
 [`ureq`](https://crates.io/crates/ureq) (a small blocking HTTP client) and
@@ -6,22 +8,26 @@ Runs the RuleFlow credit decision (`loan_eligibility`) using
 
 ## Prerequisites
 
-- Rust 1.70+ (stable), via [rustup](https://rustup.rs)
-- A RuleFlow trial workspace — see the root [README](../../README.md#get-credentials).
+- Stable Rust, via [rustup](https://rustup.rs) (CI builds the locked dependencies on stable)
+- A compatible, independently provisioned development control plane and identity service; see [historical contract](../../docs/integration.md).
 
-## Run
+## Run against your own compatible test service
+
+The URLs below are illustrative placeholders; substitute your own controlled test endpoints before running. Do not transmit real credentials to the retired service.
 
 ```bash
-export RULEFLOW_USER=you@example.com
-export RULEFLOW_PASSWORD=your-password
-cargo run
+export RULEFLOW_API=https://api.example.invalid/api
+export RULEFLOW_AUTH=https://auth.example.invalid
+export RULEFLOW_USER=test-user@example.invalid
+export RULEFLOW_PASSWORD=disposable-test-password
+cargo run --locked
 ```
 
 Run it from this directory (`examples/rust`) — the shared fixture is
 embedded at compile time from `../shared/loan_eligibility.json` via
 `include_str!`, so no path resolution happens at runtime.
 
-## Expected output
+## Illustrative expected output
 
 ```
 Got a token.

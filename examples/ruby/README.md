@@ -1,4 +1,6 @@
-# Ruby example
+# Ruby example — historical API
+
+> **Historical API example:** the hosted RuleFlow service has been discontinued. This program targets the former authenticated control-plane API, not the public engine's local HTTP interface. Its default URLs are deliberately non-resolving. For a runnable, credential-free demo, use the [local engine guide](../../docs/local-engine.md). Only run the historical example against an explicitly configured compatible test service that you control, using disposable test credentials.
 
 Runs the RuleFlow credit decision (`loan_eligibility`) using only the Ruby
 standard library (`net/http`, `uri`, `json`) — no gems to install.
@@ -6,20 +8,24 @@ standard library (`net/http`, `uri`, `json`) — no gems to install.
 ## Prerequisites
 
 - Ruby 2.7+ (any Ruby with `net/http` and `json` in the standard library)
-- A RuleFlow trial workspace — see the root [README](../../README.md#get-credentials).
+- A compatible, independently provisioned development control plane and identity service; see [historical contract](../../docs/integration.md).
 
-## Run
+## Run against your own compatible test service
+
+The URLs below are illustrative placeholders; substitute your own controlled test endpoints before running. Do not transmit real credentials to the retired service.
 
 ```bash
-export RULEFLOW_USER=you@example.com
-export RULEFLOW_PASSWORD=your-password
+export RULEFLOW_API=https://api.example.invalid/api
+export RULEFLOW_AUTH=https://auth.example.invalid
+export RULEFLOW_USER=test-user@example.invalid
+export RULEFLOW_PASSWORD=disposable-test-password
 ruby main.rb
 ```
 
 Run it from this directory (`examples/ruby`) — the shared fixture is read
 as `../shared/loan_eligibility.json`, relative to the script.
 
-## Expected output
+## Illustrative expected output
 
 ```
 Got a token.

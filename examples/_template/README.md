@@ -1,7 +1,9 @@
-# Adding a new language
+# Adding a historical API reference example
+
+> **Historical API example:** the hosted RuleFlow service has been discontinued. This program targets the former authenticated control-plane API, not the public engine's local HTTP interface. Its default URLs are deliberately non-resolving. For a runnable, credential-free demo, use the [local engine guide](../../docs/local-engine.md). Only run the historical example against an explicitly configured compatible test service that you control, using disposable test credentials.
 
 This is the checklist/skeleton for adding a RuleFlow integration example in
-a language not covered yet (Rust, Ruby, PHP, C, ...). See also the root
+a language not covered by the historical references. See also the root
 [CONTRIBUTING.md](../../CONTRIBUTING.md).
 
 The fastest path is to **copy an existing example** (`examples/python` and
@@ -60,10 +62,14 @@ outputs: {"risk_tier":"LOW","approved":true,"credit_limit":24000}
 Document your language's exact run command here, e.g.:
 
 ```bash
-export RULEFLOW_USER=you@example.com
-export RULEFLOW_PASSWORD=your-password
+export RULEFLOW_API=https://api.example.invalid/api
+export RULEFLOW_AUTH=https://auth.example.invalid
+export RULEFLOW_USER=test-user@example.invalid
+export RULEFLOW_PASSWORD=disposable-test-password
 <your run command>
 ```
+
+Use endpoints you control and synthetic credentials; the placeholders above will not resolve.
 
 ## Before opening a PR
 
