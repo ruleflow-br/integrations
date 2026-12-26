@@ -111,3 +111,33 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y libcurl4-openssl-dev
       - name: gcc examples/c/main.c -lcurl
         run: gcc examples/c/main.c -lcurl -o /tmp/rf_c
+
+  local-engine-smoke:
+    name: public engine local HTTP smoke test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: integrations
+      - uses: actions/checkout@v4
+        with:
+          repository: ruleflow-br/ruleflow-engine-oss
+          ref: 32c895a5262683e879afc965c57cf3bc5097f544
+          persist-credentials: false
+          path: engine
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build and verify the synthetic example
+        shell: bash
+        run: |
+          set -euo pipefail
+          cargo build --manifest-path engine/Cargo.toml --locked -p ruleflow-server
+          RULEFLOW_ENGINE_ADDR=127.0.0.1:8090 engine/target/debug/ruleflow-server >/tmp/ruleflow-local.log 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:8090/healthz
+          jq -c '{decision: .decisions[0], inputs: {credit_score: 780, income: 80000, age: 40}}' integrations/examples/shared/loan_eligibility.json |
+            curl --fail-with-body -sS http://127.0.0.1:8090/v1/simulate -H 'Content-Type: application/json' --data-binary @- |
+            jq -e '.outputs.risk_tier == "LOW" and .outputs.approved == true and .outputs.credit_limit == 24000'

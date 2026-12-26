@@ -12,8 +12,8 @@ declare(strict_types=1);
 
 $DECISION_FILE = __DIR__ . '/../shared/loan_eligibility.json';
 
-$RULEFLOW_API = getenv('RULEFLOW_API') ?: 'https://api.ruleflow.com.br/api';
-$RULEFLOW_AUTH = getenv('RULEFLOW_AUTH') ?: 'https://auth.ruleflow.com.br';
+$RULEFLOW_API = getenv('RULEFLOW_API') ?: 'https://api.example.invalid/api';
+$RULEFLOW_AUTH = getenv('RULEFLOW_AUTH') ?: 'https://auth.example.invalid';
 $RULEFLOW_REALM = getenv('RULEFLOW_REALM') ?: 'ruleflow';
 $RULEFLOW_CLIENT = getenv('RULEFLOW_CLIENT') ?: 'ruleflow-cli';
 $RULEFLOW_PROJECT = getenv('RULEFLOW_PROJECT') ?: 'lending';

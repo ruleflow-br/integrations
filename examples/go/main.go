@@ -24,8 +24,8 @@ func envOr(key, fallback string) string {
 }
 
 var (
-	ruleflowAPI     = envOr("RULEFLOW_API", "https://api.ruleflow.com.br/api")
-	ruleflowAuth    = envOr("RULEFLOW_AUTH", "https://auth.ruleflow.com.br")
+	ruleflowAPI     = envOr("RULEFLOW_API", "https://api.example.invalid/api")
+	ruleflowAuth    = envOr("RULEFLOW_AUTH", "https://auth.example.invalid")
 	ruleflowRealm   = envOr("RULEFLOW_REALM", "ruleflow")
 	ruleflowClient  = envOr("RULEFLOW_CLIENT", "ruleflow-cli")
 	ruleflowProject = envOr("RULEFLOW_PROJECT", "lending")

@@ -14,8 +14,8 @@ import urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 DECISION_FILE = os.path.join(HERE, "..", "shared", "loan_eligibility.json")
 
-RULEFLOW_API = os.environ.get("RULEFLOW_API", "https://api.ruleflow.com.br/api")
-RULEFLOW_AUTH = os.environ.get("RULEFLOW_AUTH", "https://auth.ruleflow.com.br")
+RULEFLOW_API = os.environ.get("RULEFLOW_API", "https://api.example.invalid/api")
+RULEFLOW_AUTH = os.environ.get("RULEFLOW_AUTH", "https://auth.example.invalid")
 RULEFLOW_REALM = os.environ.get("RULEFLOW_REALM", "ruleflow")
 RULEFLOW_CLIENT = os.environ.get("RULEFLOW_CLIENT", "ruleflow-cli")
 RULEFLOW_PROJECT = os.environ.get("RULEFLOW_PROJECT", "lending")

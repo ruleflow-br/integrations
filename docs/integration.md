@@ -1,9 +1,6 @@
 # Integration guide
 
-This is a lean, language-agnostic walkthrough of what the examples in this
-repo do and why. For the full API reference, see
-[docs.ruleflow.com.br](https://docs.ruleflow.com.br) — this page links the
-deep reference rather than duplicating it.
+This document describes the historical hosted control-plane API contract. The hosted service was discontinued. Do not submit credentials to former endpoints. For a runnable, unauthenticated local example, see the [public RuleFlow Engine](https://github.com/ruleflow-br/ruleflow-engine-oss) and the repository README. The placeholders below intentionally do not resolve.
 
 ## Overview
 
@@ -16,17 +13,17 @@ directly over HTTP:
    artifact needed) or against a project's stored, versioned decisions and
    workflows.
 
-- API base: `https://api.ruleflow.com.br/api`
-- Auth base: `https://auth.ruleflow.com.br`, realm `ruleflow`
+- API base: `https://api.example.invalid/api`
+- Auth base: `https://auth.example.invalid`, realm `ruleflow`
 
 ## Authentication (ROPC)
 
-RuleFlow issues tokens via Keycloak's Resource Owner Password Credentials
+The historical control plane issued tokens via Keycloak's Resource Owner Password Credentials
 grant, against the **public** client `ruleflow-cli` (no client secret):
 
 ```bash
 curl -s -X POST \
-  https://auth.ruleflow.com.br/realms/ruleflow/protocol/openid-connect/token \
+  https://auth.example.invalid/realms/ruleflow/protocol/openid-connect/token \
   -d grant_type=password \
   -d client_id=ruleflow-cli \
   -d username="$RULEFLOW_USER" \
@@ -38,7 +35,7 @@ of it and send it as `Authorization: Bearer <token>` on every subsequent
 `/api/*` call. Tokens are short-lived — mint a fresh one per run rather than
 caching it across long-lived processes.
 
-Deep reference: [API — Authentication](https://docs.ruleflow.com.br/api/authentication.html).
+
 
 ## Endpoints the examples use
 
@@ -61,8 +58,7 @@ the request body carries the whole decision model plus the inputs:
 ```
 
 The response is the engine result: `{"outputs": {...}, "trace": [...]}`.
-This is why every example in this repo can run against a brand-new trial
-tenant with zero setup — there is nothing to provision first.
+This describes the historical ad-hoc contract; a compatible control-plane deployment is required for these authenticated examples.
 
 ## The credit example
 
@@ -85,9 +81,8 @@ produces `{"risk_tier":"LOW","approved":true,"credit_limit":24000}`.
 
 ## Next steps beyond this repo
 
-Once you're ready to move past ad-hoc simulation, the platform's real
-lifecycle is: author a decision/workflow (usually in the
-[Studio](https://app.ruleflow.com.br)) → simulate it → cut a release →
+The platform's historical lifecycle was: author a decision/workflow (usually in the
+Studio (historical)) → simulate it → cut a release →
 deploy it to an environment → call it from your application. Two shapes:
 
 - **Stored decision (sync):**
@@ -99,8 +94,7 @@ deploy it to an environment → call it from your application. Two shapes:
   execution id; poll `GET /api/projects/{project}/executions/{id}` for
   status and output.
 
-Deep reference: [API — Executions](https://docs.ruleflow.com.br/api/executions.html),
-[API — Projects & artifacts](https://docs.ruleflow.com.br/api/artifacts.html).
+
 
 ## Error codes
 
@@ -118,5 +112,4 @@ Uniform error shape: `{"error": "<message>"}`.
 
 ## Getting started from scratch
 
-If you haven't created a workspace yet, start with the platform quickstart:
-[Getting started — Quickstart](https://docs.ruleflow.com.br/getting-started/quickstart.html).
+The hosted service is retired. Run the standalone engine using the repository README; its local `/v1/simulate` endpoint does not require authentication.
