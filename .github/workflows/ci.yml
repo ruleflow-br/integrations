@@ -118,11 +118,11 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
           path: integrations
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: ruleflow-br/ruleflow-engine-oss
           ref: 32c895a5262683e879afc965c57cf3bc5097f544
